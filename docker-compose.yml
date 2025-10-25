@@ -20,12 +20,7 @@
 # provided on https://streampipes.apache.org/download
 #
 
-# global logging
-x-logging: &default-logging
-  options:
-    max-size: "12m"
-    max-file: "5"
-  driver: json-file
+
 
 services:
   #### apache/streampipes
@@ -38,7 +33,7 @@ services:
       - couchdb
     volumes:
       - backend:/root/.streampipes
-    logging: *default-logging
+    
     networks:
       spnet:
 
@@ -56,7 +51,7 @@ services:
       - backend
     volumes:
       - nginx:/etc/nginx/
-    logging: *default-logging
+    
     networks:
       spnet:
 
@@ -65,7 +60,7 @@ services:
       context: ./streampipes-extensions/streampipes-extensions-all-jvm
       dockerfile: Dockerfile
     image: streampipes_pipeline-elements-all-jvm:release-validation
-    logging: *default-logging
+    
     networks:
       spnet:
 
@@ -74,7 +69,7 @@ services:
     environment:
       - COUCHDB_USER=admin
       - COUCHDB_PASSWORD=admin
-    logging: *default-logging
+    
     volumes:
       - couchdb:/opt/couchdb/data
     networks:
@@ -101,7 +96,7 @@ services:
       - KAFKA_DEFAULT_REPLICATION_FACTOR=1
     volumes:
       - kafka3:/var/lib/kafka/data
-    logging: *default-logging
+    
     networks:
       spnet:
 
@@ -120,19 +115,19 @@ services:
     volumes:
       - influxdb:/var/lib/influxdb
       - influxdb2:/var/lib/influxdb2
-    logging: *default-logging
+    
     networks:
       spnet:
 
   mosquitto:
     image: eclipse-mosquitto:1.5.4
-    logging: *default-logging
+    
     networks:
       spnet:
 
   opcua:
     image: mcr.microsoft.com/iotedge/opc-plc:2.12.37
-    logging: *default-logging
+    
     command: --ut=true
     networks:
       spnet:

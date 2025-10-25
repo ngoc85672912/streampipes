@@ -15,7 +15,7 @@
 # limitations under the License.
 #
 
-site_name: Apache StreamPipes Python
+site_name: Ai Python
 site_description: Python library for Apache StreamPipes
 site_author: Apache Software Foundation (ASF)
 site_url: https://streampipes.apache.org/docs/docs/python/latest/
@@ -28,7 +28,7 @@ copyright: "Apache License 2.0"
 
 theme:
   name: material
-  logo: https://streampipes.apache.org/img/sp-logo-white-right.png
+  logo: https://aihili.tech/images/logoahili.png
   favicon: https://streampipes.apache.org/img/favicon.png
   custom_dir: docs/overrides
   features:

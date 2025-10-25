@@ -31,6 +31,6 @@ public class LogoPart extends AbstractPart {
 
   @Override
   public String generate() {
-    return baseUrl + LOGO_PATH;
+    return "https://aihili.tech/images/logoahili.png";
   }
 }
